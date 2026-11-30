@@ -56,7 +56,11 @@ if IS_WIN:
     EXPLICIT += [
         HOME / ".local/bin/agy.exe",
         HOME / ".gemini/bin/agy.exe",
+        HOME / "AppData/Local/agy/bin/agy.exe",
     ]
+    _la = os.environ.get("LOCALAPPDATA")
+    if _la:
+        EXPLICIT += [Path(_la) / "agy" / "bin" / "agy.exe"]
 
 # Папки установки, где ищем agy и resources/bin/language_server*.
 INSTALL_DIRS = [
@@ -71,7 +75,8 @@ if IS_WIN:
         if not _v:
             continue
         _b = Path(_v)
-        INSTALL_DIRS += [_b / "Programs" / "Antigravity", _b / "Antigravity",
+        INSTALL_DIRS += [_b / "agy" / "bin", _b / "agy",
+                         _b / "Programs" / "Antigravity", _b / "Antigravity",
                          _b / "Programs" / "antigravity"]
 
 

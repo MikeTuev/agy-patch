@@ -45,7 +45,7 @@ py -I ag_elig_patch.py --revert
 py -I ag_elig_patch.py "C:\Users\<you>\AppData\Local\Programs\Antigravity"
 ```
 
-- Автопоиск смотрит `%LOCALAPPDATA%\Programs\Antigravity`, `%ProgramFiles%\Antigravity`
+- Автопоиск смотрит `%LOCALAPPDATA%\agy\bin\agy.exe`, `%LOCALAPPDATA%\Programs\Antigravity`, `%ProgramFiles%\Antigravity`
   и те же пути в домашней папке (`agy.exe`, `resources\bin\language_server*`).
 - Запущенный `.exe` Windows не даёт перезаписать, поэтому скрипт переименовывает
   старый файл в `*.agold`, ставит новый на его место и удаляет старый (если он
