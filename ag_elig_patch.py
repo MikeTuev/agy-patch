@@ -26,6 +26,7 @@ ag_elig_patch — минимальный патчер Antigravity.
 import os
 import sys
 import mmap
+import shutil
 from pathlib import Path
 
 OLD = b"ineligible"
@@ -106,6 +107,10 @@ def discover():
     for p in EXPLICIT:
         if p.exists():
             add(p)
+    # agy из PATH (на Windows — agy.exe через PATHEXT)
+    w = shutil.which("agy")
+    if w:
+        add(Path(w))
     for d in INSTALL_DIRS:
         if not d.is_dir():
             continue
@@ -241,6 +246,14 @@ def main(argv):
 
     if not targets:
         print("Цели не найдены. Укажите путь к agy или к папке установки.")
+        if not paths_args:
+            print(f"ОС: {os.name}, HOME: {HOME}, LOCALAPPDATA: {os.environ.get('LOCALAPPDATA')}")
+            print("Проверялись:")
+            for p in EXPLICIT + INSTALL_DIRS:
+                print(f"  {'есть ' if p.exists() else 'нет  '} {p}")
+        else:
+            for a in paths_args:
+                print(f"  аргумент {a!r}: {'существует' if Path(a).expanduser().exists() else 'не существует'}")
         return 1
 
     src, dst = (NEW, OLD) if mode == "revert" else (OLD, NEW)
